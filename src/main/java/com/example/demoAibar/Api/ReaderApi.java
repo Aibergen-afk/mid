@@ -1,7 +1,6 @@
 package com.example.demoAibar.Api;
 
 
-import com.example.demoAibar.Service.ReaderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -13,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/reader")
 public class ReaderApi {
     @Autowired
-    private ReaderService readerService;
+    private com.example.demoAibar.Service.ReaderService readerService;
 
     @GetMapping("/all")
     public ResponseEntity<?> getAll(){
@@ -26,13 +25,13 @@ public class ReaderApi {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<?> addUser(@RequestBody com.example.demoAibar.Dto.ReaderDto readerDto){
+    public ResponseEntity<?> addReader(@RequestBody com.example.demoAibar.Dto.ReaderDto readerDto){
         readerService.addReader(readerDto);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateUser(@PathVariable(name = "id")Long id,
+    public ResponseEntity<?> updateReader(@PathVariable(name = "id")Long id,
                                         @RequestBody com.example.demoAibar.Dto.ReaderDto readerDto){
         readerService.updateReader(id,readerDto);
         return new ResponseEntity<>(HttpStatus.OK);
